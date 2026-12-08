@@ -57,7 +57,9 @@ async def test_full_hiring_lifecycle_end_to_end(client: AsyncClient) -> None:
     first_app = await apply(client, first_headers, vacancy_id, cover_letter="5 years with FastAPI")
     second_app = await apply(client, second_headers, vacancy_id, cover_letter="Ready to start")
 
-    pending_view = await client.get(f"/api/v1/applications/{first_app['id']}", headers=first_headers)
+    pending_view = await client.get(
+        f"/api/v1/applications/{first_app['id']}", headers=first_headers
+    )
     assert pending_view.status_code == 200
     assert pending_view.json()["recruiter"]["contact_info"] is None
 
