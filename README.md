@@ -246,7 +246,7 @@ uv run alembic check         # має вивести "No new upgrade operations 
 
 ```bash
 docker compose up -d db
-uv run pytest                                   # 113 тестів
+uv run pytest                                   # 129 тестів
 uv run pytest --cov --cov-report=term-missing   # з покриттям, поріг 70% (fail_under)
 uv run pytest tests/integration/test_concurrency.py -v   # лише конкурентність
 ```
@@ -256,6 +256,7 @@ uv run pytest tests/integration/test_concurrency.py -v   # лише конкур
 | `unit/test_security.py` | 9 | Argon2, сіль, JWT: тип токена, термін дії, підпис, обов'язкові claims |
 | `unit/test_user_schemas.py` | 12 | Реєстрація за роллю, нормалізація email, PATCH без `null` для обов'язкових полів |
 | `unit/test_vacancy_schemas.py` | 14 | Вилка зарплати, ліміти пагінації, політика розкриття контактів |
+| `unit/test_application_schemas.py` | 15 | `ApplicationCreate` (лист ≤ 5000), зміна статусу, фільтри заявок, маскування `contact_info` |
 | `integration/test_auth.py` | 11 | Реєстрація, дубль email, вхід, refresh, хеш у БД |
 | `integration/test_users.py` | 9 | Профіль, оновлення, ролі, 401 без токена |
 | `integration/test_vacancies.py` | 26 | CRUD, права автора, усі фільтри, сортування, пагінація, каскад, статистика |
@@ -263,8 +264,9 @@ uv run pytest tests/integration/test_concurrency.py -v   # лише конкур
 | `integration/test_concurrency.py` | 5 | Блокування вакансії, одночасний найм, одночасні дублікати заявок |
 | `integration/test_migrations.py` | 1 | Міграції = моделі (обмеження, індекси, ENUM), чистий downgrade |
 | `integration/test_system.py` | 4 | `/health`, OpenAPI, Swagger UI |
+| `integration/test_e2e_workflow.py` | 1 | Наскрізний сценарій: реєстрація → вакансія → пошук → заявки → `ACCEPTED` → `HIRED` → вакансія закрита |
 
-Фактичний результат: **113 passed, покриття 97,4%**. Інтеграційні тести працюють зі справжнім
+Фактичний результат: **129 passed, покриття 97,4%**. Інтеграційні тести працюють зі справжнім
 PostgreSQL (не SQLite), бо перевіряють ENUM, блокування рядків і обмеження цілісності.
 
 ### Ручне тестування
